@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAD Software - Professional Design Tool</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Menu Bar -->
+        <div class="menu-bar">
+            <div class="menu-group">
+                <button class="menu-btn" id="newBtn" title="New Drawing">
+                    <svg width="20" height="20" viewBox="0 0 20 20">
+                        <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    New
+                </button>
+                <button class="menu-btn" id="openBtn" title="Open File">
+                    <svg width="20" height="20" viewBox="0 0 20 20">
+                        <path d="M4 6h12v10H4z M8 6V4h4v2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    </svg>
+                    Open
+                </button>
+                <button class="menu-btn" id="saveBtn" title="Save File">
+                    <svg width="20" height="20" viewBox="0 0 20 20">
+                        <path d="M4 4h9l3 3v9H4z M8 4v4h4V4 M6 16v-4h8v4" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    </svg>
+                    Save
+                </button>
+            </div>
+            <div class="menu-group">
+                <button class="menu-btn" id="exportSVGBtn" title="Export as SVG">Export SVG</button>
+                <button class="menu-btn" id="exportPNGBtn" title="Export as PNG">Export PNG</button>
+            </div>
+            <div class="menu-group">
+                <button class="menu-btn" id="undoBtn" title="Undo">
+                    <svg width="20" height="20" viewBox="0 0 20 20">
+                        <path d="M6 8h8c2 0 4 2 4 4s-2 4-4 4H6 M6 8l3-3 M6 8l3 3" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    </svg>
+                    Undo
+                </button>
+                <button class="menu-btn" id="redoBtn" title="Redo">
+                    <svg width="20" height="20" viewBox="0 0 20 20">
+                        <path d="M14 8H6c-2 0-4 2-4 4s2 4 4 4h8 M14 8l-3-3 M14 8l-3 3" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    </svg>
+                    Redo
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Left Toolbar -->
+            <div class="toolbar">
+                <div class="tool-section">
+                    <h3>Tools</h3>
+                    <button class="tool-btn active" data-tool="select" title="Select (V)">
+                        <svg width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M3 3l7 18 3-8 8-3z" stroke="currentColor" stroke-width="2" fill="none"/>
+                        </svg>
+                        <span>Select</span>
+                    </button>
+                    <button class="tool-btn" data-tool="line" title="Line (L)">
+                        <svg width="24" height="24" viewBox="0 0 24 24">
+                            <line x1="4" y1="20" x2="20" y2="4" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>Line</span>
+                    </button>
+                    <button class="tool-btn" data-tool="rectangle" title="Rectangle (R)">
+                        <svg width="24" height="24" viewBox="0 0 24 24">
+                            <rect x="4" y="4" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"/>
+                        </svg>
+                        <span>Rectangle</span>
+                    </button>
+                    <button class="tool-btn" data-tool="circle" title="Circle (C)">
+                        <svg width="24" height="24" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none"/>
+                        </svg>
+                        <span>Circle</span>
+                    </button>
+                    <button class="tool-btn" data-tool="polygon" title="Polygon (P)">
+                        <svg width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M12 4 L20 10 L16 20 L8 20 L4 10 Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                        </svg>
+                        <span>Polygon</span>
+                    </button>
+                    <button class="tool-btn" data-tool="text" title="Text (T)">
+                        <svg width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M4 7h16 M12 7v14 M8 21h8" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>Text</span>
+                    </button>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Properties</h3>
+                    <label>
+                        Stroke Color:
+                        <input type="color" id="strokeColor" value="#000000">
+                    </label>
+                    <label>
+                        Fill Color:
+                        <input type="color" id="fillColor" value="#ffffff">
+                    </label>
+                    <label>
+                        <input type="checkbox" id="fillEnabled"> Fill
+                    </label>
+                    <label>
+                        Line Width:
+                        <input type="range" id="lineWidth" min="1" max="20" value="2">
+                        <span id="lineWidthValue">2</span>
+                    </label>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Options</h3>
+                    <label>
+                        <input type="checkbox" id="showGrid" checked> Show Grid
+                    </label>
+                    <label>
+                        <input type="checkbox" id="snapToGrid" checked> Snap to Grid
+                    </label>
+                    <label>
+                        Grid Size:
+                        <input type="number" id="gridSize" min="5" max="100" value="20">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Canvas Area -->
+            <div class="canvas-container">
+                <div class="canvas-controls">
+                    <button id="zoomInBtn" title="Zoom In (+)">+</button>
+                    <span id="zoomLevel">100%</span>
+                    <button id="zoomOutBtn" title="Zoom Out (-)">-</button>
+                    <button id="resetViewBtn" title="Reset View (0)">Reset</button>
+                </div>
+                <canvas id="mainCanvas"></canvas>
+                <div class="coordinates">
+                    X: <span id="coordX">0</span> Y: <span id="coordY">0</span>
+                </div>
+            </div>
+
+            <!-- Right Panel - Layers -->
+            <div class="layers-panel">
+                <h3>Layers</h3>
+                <div class="layer-controls">
+                    <button id="addLayerBtn" title="Add Layer">+</button>
+                    <button id="deleteLayerBtn" title="Delete Layer">-</button>
+                </div>
+                <div id="layersList" class="layers-list">
+                    <div class="layer-item active" data-layer="0">
+                        <input type="checkbox" checked>
+                        <span>Layer 1</span>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 20px;">Objects</h3>
+                <div id="objectsList" class="objects-list"></div>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span id="statusText">Ready</span>
+            <span id="objectCount">Objects: 0</span>
+        </div>
+    </div>
+
+    <!-- Hidden file input -->
+    <input type="file" id="fileInput" accept=".json" style="display: none;">
+
+    <!-- Scripts -->
+    <script src="src/cad-engine.js"></script>
+    <script src="src/tools.js"></script>
+    <script src="src/ui.js"></script>
+    <script src="src/app.js"></script>
+</body>
+</html>

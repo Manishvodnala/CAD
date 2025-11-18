@@ -1,0 +1,21 @@
+{
+  "name": "cad-software",
+  "version": "1.0.0",
+  "description": "A feature-rich web-based CAD (Computer-Aided Design) software",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "cad",
+    "design",
+    "drawing",
+    "graphics",
+    "engineering"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {},
+  "devDependencies": {}
+}
