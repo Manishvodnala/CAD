@@ -1,0 +1,170 @@
+version: '3.8'
+
+services:
+  # MongoDB for User and Project services
+  mongodb:
+    image: mongo:7.0
+    container_name: cad-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - cad-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for caching
+  redis:
+    image: redis:7-alpine
+    container_name: cad-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - cad-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: ./services/api-gateway
+      dockerfile: Dockerfile
+    container_name: cad-api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=development
+      - USER_SERVICE_URL=http://user-service:3001
+      - PROJECT_SERVICE_URL=http://project-service:3002
+      - GEOMETRY_SERVICE_URL=http://geometry-service:3003
+      - RENDERING_SERVICE_URL=http://rendering-service:3004
+      - EXPORT_SERVICE_URL=http://export-service:3005
+    depends_on:
+      - user-service
+      - project-service
+      - geometry-service
+      - rendering-service
+      - export-service
+    networks:
+      - cad-network
+    restart: unless-stopped
+
+  # User Service
+  user-service:
+    build:
+      context: ./services/user-service
+      dockerfile: Dockerfile
+    container_name: cad-user-service
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongodb:27017/cad-users
+      - JWT_SECRET=your-secret-key-change-in-production
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - cad-network
+    restart: unless-stopped
+
+  # Project Service
+  project-service:
+    build:
+      context: ./services/project-service
+      dockerfile: Dockerfile
+    container_name: cad-project-service
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongodb:27017/cad-projects
+      - JWT_SECRET=your-secret-key-change-in-production
+    volumes:
+      - project_uploads:/app/uploads
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - cad-network
+    restart: unless-stopped
+
+  # Geometry Service
+  geometry-service:
+    build:
+      context: ./services/geometry-service
+      dockerfile: Dockerfile
+    container_name: cad-geometry-service
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+    networks:
+      - cad-network
+    restart: unless-stopped
+
+  # Rendering Service
+  rendering-service:
+    build:
+      context: ./services/rendering-service
+      dockerfile: Dockerfile
+    container_name: cad-rendering-service
+    ports:
+      - "3004:3004"
+    environment:
+      - PORT=3004
+      - NODE_ENV=development
+    networks:
+      - cad-network
+    restart: unless-stopped
+
+  # Export Service
+  export-service:
+    build:
+      context: ./services/export-service
+      dockerfile: Dockerfile
+    container_name: cad-export-service
+    ports:
+      - "3005:3005"
+    environment:
+      - PORT=3005
+    networks:
+      - cad-network
+    restart: unless-stopped
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cad-frontend
+    ports:
+      - "8080:80"
+    environment:
+      - REACT_APP_API_URL=http://localhost:3000
+    depends_on:
+      - api-gateway
+    networks:
+      - cad-network
+    restart: unless-stopped
+
+networks:
+  cad-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+  redis_data:
+  project_uploads:
