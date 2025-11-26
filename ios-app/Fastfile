@@ -1,0 +1,79 @@
+# Fastfile for iOS App Store deployment
+
+default_platform(:ios)
+
+platform :ios do
+  desc "Build the app for testing"
+  lane :build do
+    build_app(
+      scheme: "CADApp",
+      configuration: "Debug"
+    )
+  end
+
+  desc "Run tests"
+  lane :test do
+    run_tests(
+      scheme: "CADApp",
+      devices: ["iPhone 15"]
+    )
+  end
+
+  desc "Build and upload to TestFlight"
+  lane :beta do
+    increment_build_number
+
+    build_app(
+      scheme: "CADApp",
+      configuration: "Release"
+    )
+
+    upload_to_testflight(
+      skip_waiting_for_build_processing: true
+    )
+  end
+
+  desc "Deploy to App Store"
+  lane :release do
+    # Ensure we're on main branch
+    ensure_git_branch(branch: 'main')
+
+    # Ensure working directory is clean
+    ensure_git_status_clean
+
+    # Increment version
+    increment_version_number
+
+    # Build
+    build_app(
+      scheme: "CADApp",
+      configuration: "Release"
+    )
+
+    # Upload to App Store
+    upload_to_app_store(
+      force: true,
+      submit_for_review: false
+    )
+
+    # Commit version bump
+    commit_version_bump(
+      message: "Version bump for App Store release"
+    )
+
+    # Create git tag
+    add_git_tag(
+      tag: "ios-v#{get_version_number}"
+    )
+
+    # Push to remote
+    push_to_git_remote
+  end
+
+  desc "Take screenshots"
+  lane :screenshots do
+    capture_screenshots(
+      scheme: "CADApp"
+    )
+  end
+end

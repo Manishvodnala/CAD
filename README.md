@@ -42,10 +42,31 @@ This application follows a microservices architecture with the following compone
 - React Three Fiber
 - Axios
 
+**iOS App:**
+- Swift 5.9+
+- SwiftUI
+- SceneKit (3D rendering)
+- iOS 16.0+
+
 **DevOps:**
 - Docker
 - Docker Compose
 - Nginx
+
+## Platforms
+
+This CAD software is available on multiple platforms:
+
+### Web Application
+- React-based responsive web interface
+- Runs in any modern browser
+- Access via http://localhost:8080
+
+### iOS Application
+- Native iOS app built with SwiftUI
+- SceneKit for 3D rendering
+- Available for iPhone and iPad (iOS 16.0+)
+- Download from the Apple App Store (coming soon)
 
 ## Getting Started
 
@@ -96,13 +117,25 @@ pip install -r requirements.txt
 uvicorn main:app --host 0.0.0.0 --port <port>
 ```
 
-#### Frontend
+#### Frontend (Web)
 
 ```bash
 cd frontend
 npm install
 npm start
 ```
+
+#### iOS App
+
+```bash
+cd ios-app
+open CADApp.xcodeproj
+# Build and run in Xcode (Cmd+R)
+```
+
+**Important**: Update the API base URL in `ios-app/CADApp/Services/APIClient.swift`:
+- For simulator: `http://localhost:3000`
+- For device: `http://<your-computer-ip>:3000`
 
 ## API Documentation
 
@@ -155,7 +188,9 @@ CAD/
 │   ├── geometry-service/     # Geometry calculations (Python)
 │   ├── rendering-service/    # Rendering service
 │   └── export-service/       # Export/Import service (Python)
-├── frontend/                 # React frontend
+├── frontend/                 # React web frontend
+├── ios-app/                  # iOS application (Swift/SwiftUI)
+│   └── CADApp/              # iOS app source code
 ├── shared/                   # Shared libraries and types
 ├── infrastructure/           # Infrastructure configs
 ├── docker-compose.yml        # Docker Compose configuration
@@ -242,18 +277,50 @@ pytest
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
+## iOS App Features
+
+### Current Features
+- ✅ Native SwiftUI interface
+- ✅ User authentication
+- ✅ Project management
+- ✅ 3D CAD editor with SceneKit
+- ✅ File import/export
+- ✅ Real-time backend sync
+- ✅ Offline mode support
+- ✅ iPad optimization
+
+### App Store Deployment
+The iOS app is ready for App Store submission:
+1. Configure bundle identifier and signing
+2. Archive the app in Xcode
+3. Submit via App Store Connect
+4. See `ios-app/README.md` for detailed instructions
+
 ## Future Enhancements
 
+### Cross-Platform
+- [ ] Android application
+- [ ] macOS native app
+- [ ] Windows desktop app
+
+### Features
 - [ ] Real-time collaboration using WebSockets
 - [ ] Cloud rendering for complex models
 - [ ] AI-powered design suggestions
-- [ ] Mobile application
 - [ ] Plugin system for extensibility
 - [ ] Advanced parametric modeling
 - [ ] BIM (Building Information Modeling) support
 - [ ] Integration with manufacturing systems
 - [ ] Advanced analysis tools (FEA, CFD)
 - [ ] Version control for designs
+
+### iOS-Specific
+- [ ] Apple Pencil support for sketching
+- [ ] ARKit integration for AR visualization
+- [ ] iPad Pro optimization
+- [ ] Shortcuts integration
+- [ ] Widget support
+- [ ] Live Activities
 
 ## Troubleshooting
 
